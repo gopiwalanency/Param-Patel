@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Param Patel - Architectural Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #F6F3EC;
+            color: #272422;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #272422;
+            color: #F6F3EC;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #9C988E;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.3s both, float 4s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(156, 152, 142, 0.4);
+            border-color: #F6F3EC;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #272422 0%, #3a3632 100%);
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        h1:hover {
+            transform: scale(1.02);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #9C988E;
+            font-style: italic;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            transition: all 0.3s ease;
+            margin: 0;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .subtitle:hover {
+            color: #F6F3EC;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            padding: 80px 0;
+        }
+
+        .content-section {
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .content-section h2 {
+            font-size: 2rem;
+            color: #272422;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #9C988E;
+            padding-bottom: 10px;
+            display: inline-block;
+            position: relative;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .content-section h2:hover {
+            transform: translateX(10px);
+            border-bottom-color: #272422;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #9C988E, #272422);
+            transition: width 0.3s ease;
+        }
+
+        .content-section h2:hover::after {
+            width: 100%;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            max-width: 900px;
+            animation: textReveal 0.6s ease-out;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .content-section p:hover {
+            transform: translateX(5px);
+            color: #1a1816;
+        }
+
+        .content-section p::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #9C988E, #272422);
+            transition: height 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .content-section p:hover::before {
+            height: 80%;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #9C988E 0%, #8a867e 100%);
+            color: #F6F3EC;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(39, 36, 34, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideInRight 0.8s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .highlight-box:hover::before {
+            animation: shimmer 0.5s ease-out;
+            opacity: 1;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(39, 36, 34, 0.3);
+        }
+
+        .highlight-box p {
+            color: #F6F3EC;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box p:hover {
+            transform: translateX(5px);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #272422;
+            color: #F6F3EC;
+            padding: 60px 0;
+            margin-top: 80px;
+        }
+
+        .contact-section h2 {
+            color: #F6F3EC;
+            border-bottom-color: #9C988E;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.2s; }
+        .contact-item:nth-child(2) { animation-delay: 0.4s; }
+        .contact-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .contact-item:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .contact-item a {
+            color: #F6F3EC;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            padding: 12px 24px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(156, 152, 142, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+        }
+
+        .contact-item a:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .contact-item a:hover {
+            color: #9C988E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(156, 152, 142, 0.3);
+        }
+
+        .contact-item .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item:hover .icon {
+            transform: rotate(15deg) scale(1.2);
+            filter: drop-shadow(0 2px 4px rgba(156, 152, 142, 0.5));
+        }
+
+        /* Enhanced Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes textReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .content-section p {
+                font-size: 1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            header {
+                padding: 60px 0;
+            }
+
+            main {
+                padding: 60px 0;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .header-text {
+                text-align: center;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            color: #9C988E;
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="./src/assets/1.png" alt="Param Patel" class="profile-image">
+                <div class="header-text">
+                    <h1>Param Patel</h1>
+                    <p class="subtitle">Architectural Designer</p>
+                </div>
+            </div>
+            <div class="scroll-indicator"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <p>
+                    I am an architectural designer based in New York, currently working at Kane Architecture and Urban Design. My work engages the intersection of architecture, urban design, and narrative, where technical rigor is balanced with a sensitivity to human experience and everyday life.
+                </p>
+                <p>
+                    I hold a Master of Science in Urban Design from Pratt Institute, and my experience spans residential and mixed use projects, as well as speculative and competition based work. Across these scales, I am interested in how design can respond to context while also shaping new possibilities for how we live, move, and interact within cities.
+                </p>
+            </section>
+
+            <section class="content-section">
+                <div class="highlight-box">
+                    <p>
+                        My design philosophy is rooted in the belief that architecture should not only perform efficiently but also feel intuitive and human. I approach each project as a layered process, where constraints such as zoning, structure, and environment are not limitations but drivers of form and experience.
+                    </p>
+                    <p>
+                        I am particularly drawn to walkable urban environments, sustainable systems, and the quiet moments in architecture that shape how spaces are perceived and remembered.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Design Process</h2>
+                <p>
+                    I often integrate computational methods and visual storytelling into my process, using them as tools to test ideas, reveal patterns, and construct narratives that extend beyond drawings. Ultimately, I see architecture as an act of care, with the potential to create spaces that are both functional and meaningfully connected to the people who inhabit them.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="contact-section">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <a href="tel:9173735432">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        917-373-5432
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="https://www.instagram.com/param.patel___/" target="_blank">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                        </svg>
+                        Instagram
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="https://www.linkedin.com/in/param00patel/" target="_blank">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Parallax effect for header
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const header = document.querySelector('header');
+                if (header) {
+                    header.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+            
+            // Enhanced Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all sections with staggered animations
+            document.querySelectorAll('.content-section').forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(50px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(section);
+            });
+            
+            // Animated text reveal for paragraphs
+            const paragraphs = document.querySelectorAll('.content-section p');
+            paragraphs.forEach((p, index) => {
+                p.style.opacity = '0';
+                p.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    p.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    p.style.opacity = '1';
+                    p.style.transform = 'translateY(0)';
+                }, 800 + (index * 150));
+            });
+            
+            // Mouse move effect for highlight box
+            const highlightBox = document.querySelector('.highlight-box');
+            if (highlightBox) {
+                highlightBox.addEventListener('mousemove', (e) => {
+                    const rect = highlightBox.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    
+                    highlightBox.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+                
+                highlightBox.addEventListener('mouseleave', () => {
+                    highlightBox.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                });
+            }
+            
+            // Floating animation for scroll indicator
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator) {
+                setInterval(() => {
+                    scrollIndicator.style.animation = 'bounce 2s infinite, float 3s ease-in-out infinite';
+                }, 100);
+            }
+            
+            // Typing effect for title
+            const title = document.querySelector('h1');
+            if (title) {
+                const originalText = title.textContent;
+                title.textContent = '';
+                let charIndex = 0;
+                
+                const typeWriter = () => {
+                    if (charIndex < originalText.length) {
+                        title.textContent += originalText.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeWriter, 100);
+                    }
+                };
+                
+                setTimeout(typeWriter, 500);
+            }
+            
+            // Add glow effect on hover for contact items
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.animation = 'pulse 0.5s ease-in-out';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.animation = '';
+                });
+            });
+            
+            // Scroll progress indicator
+            const createScrollIndicator = () => {
+                const progressBar = document.createElement('div');
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 3px;
+                    background: linear-gradient(90deg, #9C988E, #272422);
+                    z-index: 9999;
+                    transition: width 0.3s ease;
+                `;
+                document.body.appendChild(progressBar);
+                
+                window.addEventListener('scroll', () => {
+                    const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                    progressBar.style.width = scrollPercent + '%';
+                });
+            };
+            
+            createScrollIndicator();
+        });
+    </script>
+</body>
+</html>
